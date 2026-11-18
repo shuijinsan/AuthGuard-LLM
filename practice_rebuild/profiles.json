@@ -1,0 +1,26 @@
+{
+  "challenge_response": {
+    "description": "HMAC/nonce challenge-response authentication",
+    "invariants": {
+      "INV-01": {"name": "Freshness", "description": "Reject reused or expired authentication challenges; successful consumption must be enforced on the success path."},
+      "INV-02": {"name": "Integrity", "description": "Reject authentication on MAC verification failure; bind authenticated message fields to the MAC."},
+      "INV-03": {"name": "Identity binding", "description": "The claimed user, challenge owner and cryptographically authenticated identity must agree."}
+    }
+  },
+  "session_auth": {
+    "description": "Web session and signed token authentication",
+    "invariants": {
+      "SES-01": {"name": "Token authenticity", "description": "A session or token must be authenticated using the configured trusted verifier before granting access."},
+      "SES-02": {"name": "Validity", "description": "Reject expired, revoked or invalid tokens, where the application's authentication contract requires such checks."},
+      "SES-03": {"name": "Subject binding", "description": "Access must be attributed to the authenticated principal, not an untrusted user identifier supplied separately."}
+    }
+  },
+  "access_control": {
+    "description": "Authorization of authenticated users for resources and actions",
+    "invariants": {
+      "ACC-01": {"name": "Authorization decision", "description": "Authorize each protected operation before processing it; missing checks must not default to permit."},
+      "ACC-02": {"name": "Object ownership", "description": "Check access to the specific requested object in the authenticated principal's context."},
+      "ACC-03": {"name": "Enforcement", "description": "Denial decisions must block the protected action across all applicable branches."}
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"case_id":"local-replay-v0", "code_path":"cases/auth_v0_vulnerable.py", "source_dataset":"local_demo_not_external", "source_id":"demo-001", "profile":"challenge_response", "label":true}
+{"case_id":"local-integrity-v0", "code_path":"cases/integrity_v0_vulnerable.py", "source_dataset":"local_demo_not_external", "source_id":"demo-002", "profile":"challenge_response", "label":true}

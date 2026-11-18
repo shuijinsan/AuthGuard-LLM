@@ -1,0 +1,4 @@
+{"case_id": "negative_01", "code_path": "negative_01.py", "source_dataset": "Real-Vuln-Benchmark/FP-Traps", "source_id": "dvblab-fp-002", "profile": "access_control", "label": false}
+{"case_id": "negative_02", "code_path": "negative_02.py", "source_dataset": "Real-Vuln-Benchmark/FP-Traps", "source_id": "pygoat-fp-010", "profile": "session_auth", "label": false}
+{"case_id": "negative_06", "code_path": "negative_06.py", "source_dataset": "Real-Vuln-Benchmark/FP-Traps", "source_id": "vc-claude-code-seeded-v2-healthcare-clinic-django-fp-003", "profile": "access_control", "label": false}
+{"case_id": "negative_07", "code_path": "negative_07.py", "source_dataset": "Real-Vuln-Benchmark/FP-Traps", "source_id": "vc-claude-code-seeded-v2-hr-payroll-django-fp-003", "profile": "access_control", "label": false}

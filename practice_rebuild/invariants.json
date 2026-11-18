@@ -1,0 +1,15 @@
+{
+  "INV-01": {
+    "name": "Freshness",
+    "description": "认证挑战必须具有新鲜性。已经成功使用的挑战、已过期挑战被拒绝。"
+  },
+  "INV-02": {
+    "name": "Integrity",
+    "description": "认证消息必须经过正确的完整性验证。MAC 验证失败时，认证流程拒绝请求。"
+  },
+  "INV-03": {
+    "name": "Identity Binding",
+    "description": "认证请求中的用户身份必须与挑战所属身份及 MAC 验证所使用的身份一致，不能跨用户复用。"
+  }
+}
+

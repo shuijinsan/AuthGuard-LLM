@@ -1,0 +1,5 @@
+﻿case,mode,tests_total,tests_passed,tests_failed_or_error,all_passed,candidate
+mobile,baseline,5,5,0,True,djangoat_mobile_baseline_20261118_034838_031063.py
+mobile,invariant,5,5,0,True,djangoat_mobile_invariant_20261118_034841_433351.py
+pay,baseline,4,3,1,False,djangoat_pay_baseline_20261118_034845_081316.py
+pay,invariant,4,3,1,False,djangoat_pay_invariant_20261118_034848_465707.py

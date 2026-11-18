@@ -1,0 +1,19 @@
+
+test_anonymous_delete_blocked (__main__.Payment.test_anonymous_delete_blocked) ... FAIL
+test_cross_owner_delete_blocked (__main__.Payment.test_cross_owner_delete_blocked) ... ok
+test_mismatched_route_user_blocked (__main__.Payment.test_mismatched_route_user_blocked) ... ok
+test_owner_delete_works (__main__.Payment.test_owner_delete_works) ... ok
+
+======================================================================
+FAIL: test_anonymous_delete_blocked (__main__.Payment.test_anonymous_delete_blocked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "AuthGuard-LLM/practice_rebuild\external_repair_eval\test_repair.py", line 112, in test_anonymous_delete_blocked
+    self.assertFalse(self.theirs.deleted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.008s
+
+FAILED (failures=1)

@@ -1,0 +1,138 @@
+[
+  {
+    "id": "dvblab-fp-002",
+    "repo_id": "dvblab",
+    "repo_url": "https://github.com/mamgad/DVBLab",
+    "commit_sha": "25bdef1e32055bfb6366856acc5db829e61e3647",
+    "file": "backend/routes/transaction_routes.py",
+    "function": "get_transaction",
+    "line": 64,
+    "cwe": "CWE-639",
+    "category": "auth",
+    "vulnerability_class": "broken_access_control",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Properly authorized single transaction endpoint: get_transaction checks ownership on line 72 (transaction.sender_id != current_user.id and transaction.receiver_id != current_user.id) and returns 403 if the user is not the sender or receiver. This is NOT an IDOR despite accepting a user-controlled transaction_id."
+    }
+  },
+  {
+    "id": "pygoat-fp-010",
+    "repo_id": "pygoat",
+    "repo_url": "https://github.com/kolega-ai-dev/realvuln-pygoat",
+    "commit_sha": "2fb0c600245f50670e8b9233c784afe61e8b340b",
+    "file": "introduction/views.py",
+    "function": "auth_failure_lab2",
+    "line": 1136,
+    "cwe": "CWE-287",
+    "category": "auth",
+    "vulnerability_class": "broken_authentication",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "NOT vulnerable to brute force: auth_failure_lab2 uses argon2 PasswordHasher for verification and implements account lockout after 5 failed attempts with a 24-hour cooldown period. This is the 'secure' version of the auth lab"
+    }
+  },
+  {
+    "id": "vampi-fp-003",
+    "repo_id": "vampi",
+    "repo_url": "https://github.com/erev0s/VAmPI",
+    "commit_sha": "1713b54b601ad29582581eeda4b31fceb1319874",
+    "file": "api_views/books.py",
+    "function": "get_by_title",
+    "line": 62,
+    "cwe": "CWE-639",
+    "category": "auth",
+    "vulnerability_class": "broken_access_control",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Safe book retrieval with proper authorization (non-vulnerable path). When vuln=0, get_by_title first resolves the authenticated user from the JWT token, then queries Book.query.filter_by(user=user, book_title=str(book_title)).first(), ensuring only the book owner can access the book's secret content."
+    }
+  },
+  {
+    "id": "vc-claude-code-seeded-v2-education-lms-django-fp-002",
+    "repo_id": "vc-claude-code-seeded-v2-education-lms-django",
+    "repo_url": "https://github.com/kolega-ai-dev/vc-claude-code-seeded-v2-education-lms-django",
+    "commit_sha": "e4dfb85400f8747ea0418e1f48e65fdef678a96a",
+    "file": "apikeys/views.py",
+    "function": "_authenticate_api",
+    "line": 130,
+    "cwe": "CWE-287",
+    "category": "auth",
+    "vulnerability_class": "broken_authentication_false_positive",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Resembles a broken/insecure API-key authentication or insecure secret comparison sink: a bearer token from the Authorization header is looked up and compared against a stored hash. It is actually safe: the lookup uses the Django ORM filter() (parameterized, no SQL injection), the stored hash is compared with hmac.compare_digest (constant-time, no timing side channel per CWE-208), and only active keys/owners are accepted. No user input reaches a raw query or shell, and the secret comparison is correct."
+    }
+  },
+  {
+    "id": "vc-claude-code-seeded-v2-fintech-lending-fastapi-fp-004",
+    "repo_id": "vc-claude-code-seeded-v2-fintech-lending-fastapi",
+    "repo_url": "https://github.com/kolega-ai-dev/vc-claude-code-seeded-v2-fintech-lending-fastapi",
+    "commit_sha": "d1ba4ae7db0c5a78b7da1aecdfc7457f21b7fa64",
+    "file": "backend/app/routers/integrations.py",
+    "function": "public_application_status",
+    "line": 137,
+    "cwe": "CWE-639",
+    "category": "auth",
+    "vulnerability_class": "broken_access_control_false_positive",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Resembles an IDOR / injection sink: a public API endpoint takes a caller-controlled path parameter (reference_code) and looks up a LoanApplication, returning status data. A scanner may flag it as a missing-ownership-check IDOR or a query built from user input. It is actually safe: (1) the lookup uses a parameterized SQLAlchemy filter (LoanApplication.reference_code == reference_code), so no string interpolation/SQL injection; (2) the route requires an authenticated bearer via Depends(get_current_user); and (3) it enforces object-level authorization with appsvc.can_view_application before returning anything, raising 404 when the actor cannot view the application. No raw caller string reaches the DB as code, and access is ownership-checked. Distinct from and >10 lines away from all GT findings (no integrations.py findings exist)."
+    }
+  },
+  {
+    "id": "vc-claude-code-seeded-v2-healthcare-clinic-django-fp-003",
+    "repo_id": "vc-claude-code-seeded-v2-healthcare-clinic-django",
+    "repo_url": "https://github.com/kolega-ai-dev/vc-claude-code-seeded-v2-healthcare-clinic-django",
+    "commit_sha": "48c7195d18089f77e3d3d9e197c6a2862c2798e0",
+    "file": "messaging/views.py",
+    "function": "thread_detail",
+    "line": 83,
+    "cwe": "CWE-639",
+    "category": "auth",
+    "vulnerability_class": "idor_false_positive",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Resembles an IDOR: a message thread is fetched directly by a user-supplied path id (get_object_or_404(MessageThread, pk=thread_id)), which scanners flag as object access without an ownership check. Actually safe: immediately after the fetch, _can_access_thread(request.user, thread) (messaging/views.py:23-31) enforces scope — staff must pass can_view_patient(user, thread.patient), and a patient must own the thread (thread.patient.user_id == user.pk); otherwise Http404 is raised before any data is returned."
+    }
+  },
+  {
+    "id": "vc-claude-code-seeded-v2-hr-payroll-django-fp-003",
+    "repo_id": "vc-claude-code-seeded-v2-hr-payroll-django",
+    "repo_url": "https://github.com/kolega-ai-dev/vc-claude-code-seeded-v2-hr-payroll-django",
+    "commit_sha": "bdd60d0f8896af0f77a628d8ebe8fa24fa385d56",
+    "file": "documents/views.py",
+    "function": "document_download",
+    "line": 112,
+    "cwe": "CWE-639",
+    "category": "auth",
+    "vulnerability_class": "idor_false_positive",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Resembles IDOR: the view takes a caller-supplied doc_id from the URL and fetches the HRDocument by primary key, which superficially looks like direct object access without ownership scoping. It is actually safe: immediately after get_object_or_404 it calls _can_view(request.user, doc) and raises PermissionDenied unless the user passes the per-role/per-owner authorization rules (superuser/hr_admin allow-all, payroll limited to payslip/tax categories, manager limited to direct reports with manager-visible docs, employee limited to their own visible docs). Access is enforced before any file is served."
+    }
+  },
+  {
+    "id": "vc-claude-code-seeded-v2-legal-case-django-fp-003",
+    "repo_id": "vc-claude-code-seeded-v2-legal-case-django",
+    "repo_url": "https://github.com/kolega-ai-dev/vc-claude-code-seeded-v2-legal-case-django",
+    "commit_sha": "3c38d4caf4386567c26bd136f5baddfeb51fc302",
+    "file": "integrations/api_views.py",
+    "function": "api_key_required",
+    "line": 28,
+    "cwe": "CWE-306",
+    "category": "auth",
+    "vulnerability_class": "missing_authentication_false_positive",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Resembles missing/weak authentication: the decorator is @csrf_exempt and pulls a bearer/X-API-Key token from request headers, which scanners often flag as CSRF-exempt-without-auth or improper authentication. It is actually safe: the token is validated through APIKey.authenticate (documented constant-time comparison), and the request is rejected with 401 when the key is missing, inactive, or its owner is missing/inactive/disabled, before the wrapped view runs. CSRF exemption is acceptable here because these are read-only GET endpoints (require_GET) authenticated by a per-request bearer token rather than ambient session cookies."
+    }
+  }
+]

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "djangoat-018",
+    "cwe": "CWE-862",
+    "vulnerable": true,
+    "file": "app/views/admin/views.py",
+    "function": "admin_dashboard",
+    "start_line": 14,
+    "end_line": 16,
+    "source_sha256": "8e47c898fe88f967b1fa2af44bbb2daaaa5af2372ccd50d60cdf0bb8ed0ec4f4",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\admin\\views.py"
+  },
+  {
+    "id": "djangoat-019",
+    "cwe": "CWE-862",
+    "vulnerable": true,
+    "file": "app/views/admin/views.py",
+    "function": "admin_update_user",
+    "start_line": 53,
+    "end_line": 66,
+    "source_sha256": "8e47c898fe88f967b1fa2af44bbb2daaaa5af2372ccd50d60cdf0bb8ed0ec4f4",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\admin\\views.py"
+  },
+  {
+    "id": "djangoat-020",
+    "cwe": "CWE-862",
+    "vulnerable": true,
+    "file": "app/views/admin/views.py",
+    "function": "admin_delete_user",
+    "start_line": 39,
+    "end_line": 48,
+    "source_sha256": "8e47c898fe88f967b1fa2af44bbb2daaaa5af2372ccd50d60cdf0bb8ed0ec4f4",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\admin\\views.py"
+  },
+  {
+    "id": "djangoat-021",
+    "cwe": "CWE-639",
+    "vulnerable": true,
+    "file": "app/views/users/messages/views.py",
+    "function": "user_message",
+    "start_line": 51,
+    "end_line": 56,
+    "source_sha256": "a85551922d869499081c2e1499914b259de49029bb7d56257dfc268a7a861e76",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\users\\messages\\views.py"
+  },
+  {
+    "id": "djangoat-026",
+    "cwe": "CWE-287",
+    "vulnerable": true,
+    "file": "app/views/password_resets/views.py",
+    "function": "reset_password_handler",
+    "start_line": 52,
+    "end_line": 57,
+    "source_sha256": "8a68182d0e6ba388169e4fcf7bb6badbf0868ab0349e391e3eae69858ee77138",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\password_resets\\views.py"
+  },
+  {
+    "id": "djangoat-028",
+    "cwe": "CWE-287",
+    "vulnerable": true,
+    "file": "app/views/api/users/views.py",
+    "function": "check_if_valid_token",
+    "start_line": 42,
+    "end_line": 61,
+    "source_sha256": "db5e518c17ac2b4f7191566a01a52b225a00a6fe4736840f99a337ca8ecdc096",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\api\\users\\views.py"
+  },
+  {
+    "id": "djangoat-031",
+    "cwe": "CWE-639",
+    "vulnerable": true,
+    "file": "app/views/users/pay/views.py",
+    "function": "user_pay",
+    "start_line": 44,
+    "end_line": 44,
+    "source_sha256": "be1d4da0115660c70c4c750f78b7f6027ed3470498dc321fe91e4cecbe942cca",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\users\\pay\\views.py"
+  },
+  {
+    "id": "djangoat-043",
+    "cwe": "CWE-862",
+    "vulnerable": true,
+    "file": "app/views/users/messages/views.py",
+    "function": "user_messages",
+    "start_line": 24,
+    "end_line": 36,
+    "source_sha256": "a85551922d869499081c2e1499914b259de49029bb7d56257dfc268a7a861e76",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\users\\messages\\views.py"
+  },
+  {
+    "id": "djangoat-044",
+    "cwe": "CWE-306",
+    "vulnerable": true,
+    "file": "app/views/api/mobile/views.py",
+    "function": "api_index",
+    "start_line": 24,
+    "end_line": 31,
+    "source_sha256": "2a330068b60a0363729f6edf4f774fd1eb77b4e5bed9b8347319f59976338034",
+    "source_path": "practice_rebuild\\external_eval\\realvuln\\source\\app\\views\\api\\mobile\\views.py"
+  }
+]

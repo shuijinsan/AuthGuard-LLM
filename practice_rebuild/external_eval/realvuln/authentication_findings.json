@@ -1,0 +1,265 @@
+[
+  {
+    "id": "djangoat-018",
+    "is_vulnerable": true,
+    "vulnerability_class": "missing_access_control",
+    "primary_cwe": "CWE-862",
+    "acceptable_cwes": [
+      "CWE-862",
+      "CWE-306",
+      "CWE-287",
+      "CWE-284"
+    ],
+    "file": "app/views/admin/views.py",
+    "location": {
+      "start_line": 14,
+      "end_line": 16,
+      "function": "admin_dashboard"
+    },
+    "severity": "high",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "base_score": 4.3,
+      "severity": "MEDIUM"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Missing authorization check on admin dashboard. The @user_is_authenticated decorator only checks if a valid auth_token cookie exists, but does not verify is_admin=True. Any authenticated non-admin user can access admin functionality by navigating to /admin/<id>/dashboard/."
+    }
+  },
+  {
+    "id": "djangoat-019",
+    "is_vulnerable": true,
+    "vulnerability_class": "missing_access_control",
+    "primary_cwe": "CWE-862",
+    "acceptable_cwes": [
+      "CWE-862",
+      "CWE-306",
+      "CWE-287",
+      "CWE-284"
+    ],
+    "file": "app/views/admin/views.py",
+    "location": {
+      "start_line": 53,
+      "end_line": 66,
+      "function": "admin_update_user"
+    },
+    "severity": "high",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "base_score": 8.1,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Missing admin authorization on user update endpoint. Any authenticated user can update any user's data including setting is_admin flag via POST to /admin/<id>/update/. The User.objects.filter().update(**data) on line 66 directly applies all POST parameters, allowing privilege escalation."
+    }
+  },
+  {
+    "id": "djangoat-020",
+    "is_vulnerable": true,
+    "vulnerability_class": "missing_access_control",
+    "primary_cwe": "CWE-862",
+    "acceptable_cwes": [
+      "CWE-862",
+      "CWE-306",
+      "CWE-287",
+      "CWE-284"
+    ],
+    "file": "app/views/admin/views.py",
+    "location": {
+      "start_line": 39,
+      "end_line": 48,
+      "function": "admin_delete_user"
+    },
+    "severity": "high",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+      "base_score": 8.1,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Missing admin authorization on user deletion. Any authenticated user can delete any user by sending a DELETE request to /admin/<id>/delete/. The decorator only checks authentication, not admin role."
+    }
+  },
+  {
+    "id": "djangoat-021",
+    "is_vulnerable": true,
+    "vulnerability_class": "idor",
+    "primary_cwe": "CWE-639",
+    "acceptable_cwes": [
+      "CWE-639",
+      "CWE-284",
+      "CWE-285",
+      "CWE-862"
+    ],
+    "file": "app/views/users/messages/views.py",
+    "location": {
+      "start_line": 51,
+      "end_line": 56,
+      "function": "user_message"
+    },
+    "severity": "medium",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:N",
+      "base_score": 8.1,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "IDOR on message access. The message is fetched by message_id (Message.objects.get(pk=message_id)) without verifying the authenticated user is the message's sender or receiver. Any authenticated user can read or delete any user's messages by changing the message_id in the URL."
+    }
+  },
+  {
+    "id": "djangoat-026",
+    "is_vulnerable": true,
+    "vulnerability_class": "broken_authentication",
+    "primary_cwe": "CWE-287",
+    "acceptable_cwes": [
+      "CWE-287",
+      "CWE-384",
+      "CWE-306"
+    ],
+    "file": "app/views/password_resets/views.py",
+    "location": {
+      "start_line": 52,
+      "end_line": 57,
+      "function": "reset_password_handler"
+    },
+    "severity": "critical",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "base_score": 7.5,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "No authentication required for password reset endpoint. The reset_password_handler and reset_password functions have no authentication decorator. Combined with the predictable token (djangoat-025) and pickle deserialization (djangoat-003), this enables unauthenticated account takeover and RCE."
+    }
+  },
+  {
+    "id": "djangoat-028",
+    "is_vulnerable": true,
+    "vulnerability_class": "broken_authentication",
+    "primary_cwe": "CWE-287",
+    "acceptable_cwes": [
+      "CWE-287",
+      "CWE-345"
+    ],
+    "file": "app/views/api/users/views.py",
+    "location": {
+      "start_line": 42,
+      "end_line": 61,
+      "function": "check_if_valid_token"
+    },
+    "severity": "high",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "base_score": 7.5,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "Broken API authentication via weak regex-based token validation. The comment on line 41 explicitly states 'This is purposely vulnerable'. The regex '(.*?)-(.*)' is overly permissive - group(1) captures everything before the first dash. Combined with the hardcoded ACCESS_TOKEN_SALT, an attacker who knows the salt can forge tokens for any user."
+    }
+  },
+  {
+    "id": "djangoat-031",
+    "is_vulnerable": true,
+    "vulnerability_class": "idor",
+    "primary_cwe": "CWE-639",
+    "acceptable_cwes": [
+      "CWE-639",
+      "CWE-284",
+      "CWE-285",
+      "CWE-862"
+    ],
+    "file": "app/views/users/pay/views.py",
+    "location": {
+      "start_line": 44,
+      "end_line": 44,
+      "function": "user_pay"
+    },
+    "severity": "medium",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:H",
+      "base_score": 8.1,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "manual_review",
+      "cve_id": null,
+      "description": "IDOR on pay record deletion. Pay.objects.get(id=pay_id).delete() deletes any pay record by ID without verifying the authenticated user owns that record. Any authenticated user can delete another user's direct deposit information."
+    }
+  },
+  {
+    "id": "djangoat-043",
+    "is_vulnerable": true,
+    "vulnerability_class": "missing_access_control",
+    "primary_cwe": "CWE-862",
+    "acceptable_cwes": [
+      "CWE-862",
+      "CWE-284"
+    ],
+    "file": "app/views/users/messages/views.py",
+    "location": {
+      "start_line": 24,
+      "end_line": 36,
+      "function": "user_messages"
+    },
+    "severity": "medium",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:L/I:H/A:N",
+      "base_score": 7.1,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "our-scanner",
+      "cve_id": null,
+      "description": "Message spoofing via unvalidated creator_id in POST data. The user_messages POST handler takes creator_id from request.POST['creator_id'] without verifying it matches the authenticated user. An attacker can send messages impersonating any user by setting creator_id to another user's ID. This is distinct from djangoat-021 which covers IDOR on message READ/DELETE access — this finding is about message CREATION with forged sender identity."
+    }
+  },
+  {
+    "id": "djangoat-044",
+    "is_vulnerable": true,
+    "vulnerability_class": "missing_access_control",
+    "primary_cwe": "CWE-306",
+    "acceptable_cwes": [
+      "CWE-306",
+      "CWE-862"
+    ],
+    "file": "app/views/api/mobile/views.py",
+    "location": {
+      "start_line": 24,
+      "end_line": 31,
+      "function": "api_index"
+    },
+    "severity": "high",
+    "cvss": {
+      "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "base_score": 7.5,
+      "severity": "HIGH"
+    },
+    "expected_category": "auth",
+    "evidence": {
+      "source": "our-scanner",
+      "cve_id": null,
+      "description": "No authentication on mobile API endpoints. The api_index mobile endpoint has no authentication or authorization checks — any unauthenticated user can access it. Even without the eval() vulnerability (djangoat-004), if the class parameter is 'User', all user records including PII are returned without authentication. This is a distinct vulnerability (missing authentication) from the code injection via eval() already in ground truth."
+    }
+  }
+]

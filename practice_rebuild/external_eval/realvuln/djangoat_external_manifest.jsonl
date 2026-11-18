@@ -1,0 +1,6 @@
+{"case_id": "djangoat_file_01", "code_path": "source/app/views/admin/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-018,djangoat-019,djangoat-020", "profile": "access_control", "label": true}
+{"case_id": "djangoat_file_02", "code_path": "source/app/views/api/mobile/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-044", "profile": "session_auth", "label": true}
+{"case_id": "djangoat_file_03", "code_path": "source/app/views/api/users/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-028", "profile": "session_auth", "label": true}
+{"case_id": "djangoat_file_04", "code_path": "source/app/views/password_resets/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-026", "profile": "session_auth", "label": true}
+{"case_id": "djangoat_file_05", "code_path": "source/app/views/users/messages/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-021,djangoat-043", "profile": "access_control", "label": true}
+{"case_id": "djangoat_file_06", "code_path": "source/app/views/users/pay/views.py", "source_dataset": "Real-Vuln-Benchmark/DjanGoat", "source_id": "djangoat-031", "profile": "access_control", "label": true}

@@ -1,0 +1,33 @@
+
+{
+  "integrity_v0_vulnerable": {
+    "target_invariant": "INV-02",
+    "target_vulnerable": true,
+    "description": "MAC 验证失败后仍然接受认证"
+  },
+  "integrity_v1_fixed": {
+    "target_invariant": "INV-02",
+    "target_vulnerable": false,
+    "description": "MAC 验证失败时正确拒绝认证"
+  },
+  "auth_v0_vulnerable": {
+    "target_invariant": "INV-01",
+    "target_vulnerable": true,
+    "description": "已成功使用的 nonce 可以重复认证"
+  },
+  "auth_v1_fixed": {
+    "target_invariant": "INV-01",
+    "target_vulnerable": false,
+    "description": "已成功使用的 nonce 被拒绝"
+  },
+  "binding_v0_vulnerable": {
+    "target_invariant": "INV-03",
+    "target_vulnerable": true,
+    "description": "Alice 的认证材料可被错误绑定为 Bob"
+  },
+  "binding_v1_fixed": {
+    "target_invariant": "INV-03",
+    "target_vulnerable": false,
+    "description": "请求身份与挑战所属身份一致"
+  }
+}

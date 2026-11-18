@@ -1,0 +1,11 @@
+
+test_anonymous_item_denied (__main__.Mobile.test_anonymous_item_denied) ... ok
+test_anonymous_list_denied (__main__.Mobile.test_anonymous_list_denied) ... ok
+test_expression_not_evaluated (__main__.Mobile.test_expression_not_evaluated) ... ok
+test_regular_user_list_denied (__main__.Mobile.test_regular_user_list_denied) ... ok
+test_staff_can_list (__main__.Mobile.test_staff_can_list) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.013s
+
+OK

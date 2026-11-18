@@ -1,0 +1,16 @@
+# Local environment and secrets
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.bak
+*.log
+# Generated artifacts and bulk downloaded labels
+practice_rebuild/results/**/raw/
+practice_rebuild/external_eval/realvuln/ground_truth_cache/
+practice_rebuild/external_eval/realvuln/benchmark_labels.zip
+practice_rebuild/external_eval/pycode_vul/

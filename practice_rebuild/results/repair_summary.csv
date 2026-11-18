@@ -1,0 +1,3 @@
+﻿case_id,mode,syntax_ok,tests_run,repair_success,input_tokens,output_tokens,total_tokens,validation_seconds,candidate
+integrity_v0_vulnerable,baseline,True,4,True,721,736,1457,0.7866,integrity_baseline_20261117_214340_417996.py
+integrity_v0_vulnerable,invariant,True,4,True,835,762,1597,0.5249,integrity_invariant_20261117_214407_850818.py
