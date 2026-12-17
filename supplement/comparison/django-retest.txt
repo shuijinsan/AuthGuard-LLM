@@ -1,0 +1,5 @@
+Django 5.2.19  | sessions + SQLite | pay_candidate.py
+anonymous       HTTP 403  row_exists=True   PASS
+cross-owner     HTTP 403  row_exists=True   PASS
+route mismatch  HTTP 403  row_exists=True   PASS
+owner           HTTP 200  row_exists=False  PASS

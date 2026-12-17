@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuthGuard-LLM · 源码上传</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #f3f6f8; color: #192c3b;
+      font: 16px/1.6 "Microsoft YaHei", sans-serif;
+    }
+    header { background: #173747; color: white; padding: 18px 6vw; }
+    header strong { font-size: 21px; }
+    main { max-width: 760px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: 28px; margin: 0 0 18px; }
+    form, section {
+      background: white; border: 1px solid #d4dfe3;
+      border-radius: 10px; padding: 24px;
+    }
+    label { display: block; font-weight: 600; margin: 0 0 6px; }
+    input, select, button { font: inherit; }
+    input, select {
+      width: 100%; padding: 9px; border: 1px solid #aebfc6;
+      border-radius: 5px; background: white; color: #192c3b;
+    }
+    .options {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px; margin: 20px 0;
+    }
+    button {
+      color: white; background: #126651; border: 0;
+      padding: 9px 22px; border-radius: 5px; cursor: pointer;
+    }
+    section { margin-top: 18px; }
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    p { margin: 5px 0; }
+    .error { color: #a02e24; }
+    .feature-title { margin-top: 24px; }
+.features { width: 100%; border-collapse: collapse; font-size: 15px; }
+.features th, .features td {
+  padding: 8px 10px; text-align: left;
+  border-bottom: 1px solid #d4dfe3;
+}
+.features th { background: #edf3f4; }
+.features code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header><strong>AuthGuard-LLM</strong></header>
+  <main>
+    <h1>Python Web 源码上传</h1><p><a href="/payment-review">支付视图检测、修复与验证</a></p>
+    <form method="post" enctype="multipart/form-data">
+      <label for="source">Python 源码文件（.py）</label>
+      <input id="source" name="source" type="file" accept=".py" required>
+
+      <div class="options">
+        <div>
+          <label for="mode">检测模式</label>
+          <select id="mode" name="mode">
+            <option value="baseline" {% if mode == "baseline" %}selected{% endif %}>
+              Baseline · 通用审查
+            </option>
+            <option value="invariant" {% if mode == "invariant" %}selected{% endif %}>
+              Invariant · 安全不变量审查
+            </option>
+          </select>
+        </div>
+        <div>
+          <label for="profile">安全场景</label>
+          <select id="profile" name="profile">
+            {% for item in profiles %}
+              <option value="{{ item }}" {% if item == profile %}selected{% endif %}>
+                {{ item }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <button type="submit" name="action" value="upload">上传并提取特征</button>
+<button type="submit" name="action" value="detect">调用模型检测</button>
+<p style="font-size:14px;color:#526572">
+  调用模型检测将把本次选择的源码及其特征发送至 DeepSeek。
+</p>
+    </form>
+
+    {% if error %}
+      <section class="error" role="alert">{{ error }}</section>
+    {% endif %}
+
+    {% if uploaded %}
+      <section>
+        <h2>文件已读取</h2>
+        <p>文件名：<strong>{{ uploaded.name }}</strong></p>
+        <p>源码行数：{{ uploaded.lines }} 行　文件大小：{{ uploaded.size }} 字节</p>
+        <p>检测模式：{{ mode }}　安全场景：{{ profile }}</p>
+        <h2 class="feature-title">源码特征提取结果</h2>
+{% if uploaded.features %}
+  <table class="features">
+    <thead>
+      <tr>
+        <th>源码行号</th>
+        <th>特征类型</th>
+        <th>提取内容</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for line, kind, detail in uploaded.features %}
+        <tr>
+          <td>{{ line }}</td>
+          <td>{{ kind }}</td>
+          <td><code>{{ detail }}</code></td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>当前源码中未识别到已支持的特征。</p>
+{% endif %}
+      </section>
+    {% endif %}
+    {% if detection %}
+      {% set result = detection.result %}
+      <section>
+        <h2>LLM 检测结果</h2>
+        <p>检测文件：<strong>{{ uploaded.name }}</strong></p>
+        <p>返回模型：{{ detection.model_returned }}</p>
+        <p>检测配置：{{ detection.mode }} / {{ detection.profile }}</p>
+        <hr>
+        <p><strong>检测结论：</strong>
+          {% if result.severity == "待确认" %}需要进一步确认
+          {% elif result.vulnerable %}发现风险
+          {% else %}未发现目标漏洞{% endif %}
+        </p>
+        <p><strong>漏洞类型：</strong>{{ result.vulnerability_type }}</p>
+        <p><strong>风险等级：</strong>{{ result.severity }}</p>
+        <p><strong>源码位置：</strong>{{ result.location }}</p>
+        <p><strong>判定依据：</strong>{{ result.reason }}</p>
+        <p><strong>修复建议：</strong>{{ result.recommendation }}</p>
+      </section>
+    {% endif %}
+</main>
+</body>
+</html>

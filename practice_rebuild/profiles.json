@@ -23,4 +23,21 @@
       "ACC-03": {"name": "Enforcement", "description": "Denial decisions must block the protected action across all applicable branches."}
     }
   }
-}
+,
+  "web_common": {
+    "description": "Python Web 输入处理与输出安全审查",
+    "invariants": {
+      "WEB-01": {
+        "name": "HTML 输出上下文",
+        "description": "检查外部输入进入 HTML 响应时，是否按实际输出上下文进行转义。结合模板自动转义设置和实际返回路径判断。"
+      },
+      "WEB-02": {
+        "name": "数据库参数绑定",
+        "description": "检查外部输入是否通过数据库驱动的参数绑定传入。区分参数化查询与将输入拼入 SQL 文本，指出判断所依据的查询位置。"
+      },
+      "WEB-03": {
+        "name": "系统命令边界",
+        "description": "检查外部输入是否能决定执行程序、改变命令结构或引入非预期参数。结合固定程序、参数列表和允许值检查判断。"
+      }
+    }
+  }}

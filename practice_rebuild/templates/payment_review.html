@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>支付视图审查</title>
+<style>body{max-width:62rem;margin:3rem auto;font:16px/1.6 system-ui}button{padding:.5rem .8rem;margin:.2rem}pre{white-space:pre-wrap;background:#f1f4f6;padding:1rem}</style>
+<a href="/">源码上传</a><h1>支付视图审查</h1>
+<p>审查支付删除候选的认证与归属条件。检测和生成使用外部模型；验证在本地执行。</p>
+<form method="post"><input type="hidden" name="csrf" value="{{ csrf }}">
+<button name="action" value="detect">检测支付视图</button><button name="action" value="generate">生成候选</button>
+<button name="action" value="archive">载入已审阅候选</button><button name="action" value="verify">验证当前候选</button></form>
+{% if output %}<pre>{{ output }}</pre>{% endif %}</html>

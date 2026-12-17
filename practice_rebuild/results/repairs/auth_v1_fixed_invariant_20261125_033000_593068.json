@@ -1,0 +1,16 @@
+{
+  "case_id": "auth_v1_fixed",
+  "profile": "challenge_response",
+  "mode": "invariant",
+  "source_sha256": "641633768d968f50f411d805fd362adbb9d5c46a8a7015802cd093c2d7f4e88d",
+  "candidate_file": "C:\\Users\\mijj5\\Downloads\\AuthGuard-LLM-main\\practice_rebuild\\results\\repairs\\auth_v1_fixed_invariant_20261125_033000_593068.py",
+  "syntax_ok": true,
+  "syntax_error": null,
+  "explanation": "Added a CHALLENGE_TTL constant of 120 seconds and an age check in verify(). The challenge is rejected if its age is negative or exceeds 120 seconds, before MAC verification. Existing subject binding, used-flag check, and MAC verification are preserved, and the challenge is only consumed on the success path.",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "input_tokens": 786,
+  "output_tokens": 811,
+  "finish_reason": "stop",
+  "validation_status": "NOT_EVALUATED"
+}

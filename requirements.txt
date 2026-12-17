@@ -1,0 +1,2 @@
+-r practice_rebuild/requirements.txt
+Django==5.2.19

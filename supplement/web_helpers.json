@@ -1,0 +1,8 @@
+{
+  "explanation": "WEB-01: render_notice now escapes message with html.escape (quote=True) before embedding it into the HTML <p> context. WEB-02: lookup_title uses a SQLite parameterized query (?) instead of string concatenation. WEB-03: backup_file removes shell/os.system usage entirely; it validates the resolved parent against the resolved root, requires a regular file, generates a fresh server-side filename, and copies bytes with shutil.copyfile. No subprocess, no shell, no module-level effects.",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "input_tokens": 1732,
+  "output_tokens": 489,
+  "finish_reason": "stop"
+}

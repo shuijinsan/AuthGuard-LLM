@@ -1,0 +1,21 @@
+{
+  "mode": "baseline",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": false,
+    "location": "第20-23行 lookup_item 中的 SQL 查询",
+    "reason": "第12行用户输入 item_code 在第22行通过参数化占位符 (? ) 以元组形式绑定到 sqlite3 查询中，第21行 SQL 语句为静态字符串，未拼接用户输入，不存在 SQL 注入。第25-27行通过 jsonify 返回数据，Flask 的 jsonify 会进行 JSON 序列化与转义，不构成反射型 XSS；且第15-19行为硬编码建表与插入，无命令执行调用。未发现注入、命令执行或输出编码缺陷。",
+    "vulnerability_type": "无",
+    "severity": "无",
+    "recommendation": "当前实现已使用参数化查询，保持即可；如后续引入动态排序字段或表名，应使用白名单校验而非字符串拼接。"
+  },
+  "usage": {
+    "input_tokens": 498,
+    "output_tokens": 200
+  },
+  "file": "catalog_lookup.py",
+  "sha256": "2d91de711fe294ce6e0f437b5cabdf0817af3244bd60a309962729bc91b8bc5f",
+  "elapsed_seconds": 15.132
+}

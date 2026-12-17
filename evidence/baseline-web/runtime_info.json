@@ -1,0 +1,21 @@
+{
+  "mode": "baseline",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": false,
+    "location": "第16-23行 subprocess.run 调用",
+    "reason": "operation 参数在第13行被严格限制为等于 \"version\"，否则直接返回400，用户输入不会进入命令参数。第17行命令列表为固定内容 [sys.executable, \"--version\"]，且 shell=False，不存在命令注入或参数注入。第12行读取的请求参数仅用于分支判断，未拼接进命令、SQL或HTML输出，未发现安全漏洞。",
+    "vulnerability_type": "无",
+    "severity": "无",
+    "recommendation": "当前实现安全。建议保持 shell=False 与固定参数列表的做法，若未来需要支持动态操作，应使用白名单映射到固定命令而非拼接用户输入。"
+  },
+  "usage": {
+    "input_tokens": 434,
+    "output_tokens": 169
+  },
+  "file": "runtime_info.py",
+  "sha256": "19d68e0d7b0f491c6a81d2ba4228f684eb951913a036c016dfa0fe9c5bbe11e0",
+  "elapsed_seconds": 4.816
+}

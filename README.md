@@ -1,73 +1,44 @@
 # AuthGuard-LLM
 
-??????????????? Python Web ?????????????????
+AuthGuard-LLM reviews Python web code for authentication, authorization, injection, and unsafe output flows. It combines AST-derived source locations with scenario-specific security invariants, then validates generated fixes with executable checks.
 
-## ??
+## Features
 
-- **????**??? Python ????????????
-- **?????**?Baseline ? Invariant?????????
-- **????**????????????????
-- **????**??????????????????????
-- **????**??? JSONL ?????????????
+- Flask interface for uploading and reviewing Python source files
+- Baseline and invariant-guided LLM analysis modes
+- Structured findings with severity, location, rationale, and remediation
+- Patch generation with syntax checks and behavioral validation
+- Reproducible evaluation data for DjanGoat and additional web-security cases
 
-?????????`challenge_response`?`session_auth`?`access_control`?
+## Quick start
 
-## ????
-
-Windows PowerShell?Python 3.10 ??????
+Python 3.12 is recommended.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r practice_rebuild\requirements.txt
-$env:DEEPSEEK_API_KEY = Read-Host "DeepSeek API Key"
+py -3.12 -m venv .venv
+$py = (Resolve-Path .\.venv\Scripts\python.exe).Path
+& $py -m pip install -r requirements.txt
+& $py .\practice_rebuild\web_app.py
 ```
 
-## ????
+Open `http://127.0.0.1:5001`. Online analysis and patch generation read `DEEPSEEK_API_KEY` from the current environment and send the selected source code to the configured model service.
 
-?????????
-
-**1. ????**
+## Verification
 
 ```powershell
-.\.venv\Scripts\python.exe practice_rebuild\llm_detector.py --file practice_rebuild\cases\auth_v0_vulnerable.py --mode invariant --profile challenge_response
+& $py -B run_acceptance.py
+& $py -B test_reference_fixes.py
+& $py -B test_web_failures.py
 ```
 
-**2. ??????**
+The acceptance suite covers authentication flows, upload validation, candidate lifetime boundaries, reference fixes, and model-service failure handling. Additional reproducibility checks are documented in [Experiments](docs/EXPERIMENTS.md).
 
-```powershell
-.\.venv\Scripts\python.exe practice_rebuild\repair.py --file practice_rebuild\cases\auth_v0_vulnerable.py --mode invariant --profile challenge_response --issue "Replay attack: a consumed challenge can be reused"
-```
+## Documentation
 
-**3. ????????**
+- [Architecture and trust boundaries](docs/DESIGN.md)
+- [Evaluation results and reproduction](docs/EXPERIMENTS.md)
+- [Dataset provenance](docs/SOURCES.md)
 
-```powershell
-.\.venv\Scripts\python.exe practice_rebuild\validator.py --case auth_v0_vulnerable --mode both
-```
+## License
 
-**4. ??????**
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s practice_rebuild -p "test_*.py" -v
-```
-
-## ????
-
-| ????? | ?? |
-|---|---|
-| `llm_detector.py` | LLM ???? |
-| `repair.py` | ?????? |
-| `validator.py` | ?????? |
-| `syntax_retry.py` | ?????? |
-| `external_dataset.py` | ????????? |
-| `profiles.json` | ???? |
-| `invariants.json` | ????? |
-| `cases/` | ????????? |
-| `external_repair_eval/` | DjanGoat ?????? |
-| `results/` | ????????? |
-| `docs/` | ?????????? |
-
-## ?????
-
-- [????](docs/DESIGN.md)
-- [????](docs/EXPERIMENTS.md)
-- [????](docs/SOURCES.md)
+MIT

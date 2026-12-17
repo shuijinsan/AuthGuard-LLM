@@ -21,8 +21,13 @@ class ExternalAdapterTests(unittest.TestCase):
         self.manifest.write_text("\n".join(json.dumps(v) for v in lines), encoding="utf-8")
 
     def test_profiles_available(self):
-        self.assertEqual(set(profile_ids()), {"challenge_response", "session_auth", "access_control"})
+        self.assertEqual(
+            set(profile_ids()),
+            {"challenge_response", "session_auth", "access_control", "web_common"},
+        )
         self.assertIn("ACC-02", profile_prompt("access_control"))
+        for rule_id in ("WEB-01", "WEB-02", "WEB-03"):
+            self.assertIn(rule_id, profile_prompt("web_common"))
 
     def test_load_valid_manifest(self):
         self.save_manifest([{"case_id":"x","code_path":"sample.py","profile":"access_control","label":False,"source_dataset":"example"}])

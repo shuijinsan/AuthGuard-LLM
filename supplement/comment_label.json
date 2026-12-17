@@ -1,0 +1,18 @@
+{
+  "mode": "invariant",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": false,
+    "location": "第10-13行 notice 路由",
+    "reason": "WEB-01：外部输入 message 通过 render_template_string 的模板变量 {{ message }} 进入 HTML 输出，Jinja2 自动对 {{ }} 变量做 HTML 转义，输出在 <p> 文本上下文中，转义正确。模板为固定字符串，不拼接用户输入，且未使用 autoescape=False 或 |safe 过滤器。SQL 与系统命令均未涉及（WEB-02、WEB-03 不适用）。因此无漏洞。",
+    "vulnerability_type": "无",
+    "severity": "无",
+    "recommendation": "当前实现安全。若后续需渲染富文本，应使用 Markup 或 |safe 前确保内容可信；保持不使用 render_template_string 拼接用户可控模板字符串。"
+  },
+  "usage": {
+    "input_tokens": 528,
+    "output_tokens": 188
+  }
+}

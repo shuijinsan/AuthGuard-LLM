@@ -1,0 +1,21 @@
+{
+  "mode": "baseline",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": true,
+    "location": "第33行将用户上传文件名 uploaded_file.name 直接拼接进路径；第70-73行将路径拼入 os.system 命令执行",
+    "reason": "存在两处漏洞：1) 路径穿越（第32-37行）：uploaded_file.name 由攻击者可控，未做规范化或校验，可能包含 ../ 等序列，可逃逸 MEDIA_ROOT/data 目录写入任意位置（代码注释亦承认 intended vulnerability）。2) 命令注入（第70-73行）：os.system(\"cp %s %s\" % (full_file_name, bak_file_path)) 中 full_file_name 与 orig_file.name 均含攻击者可控的文件名，未做 shell 转义，可通过在文件名中加入 shell 元字符（如 ;、|、$()）注入任意命令。同时 make_backup 中 os.dup 与 dup2 对文件描述符的恢复逻辑在异常分支中可能未还原 fd 2，但这不是主要安全风险。",
+    "vulnerability_type": "路径穿越与命令注入",
+    "severity": "高",
+    "recommendation": "1) 对上传文件名使用 os.path.basename 并过滤/重命名，或使用 default_storage 的 get_valid_name 机制，确保最终路径在 MEDIA_ROOT 内（os.path.realpath 校验前缀）。2) 将 os.system(\"cp ...\") 替换为 shutil.copy(full_file_name, bak_file_path) 或 subprocess 传参数列表且不使用 shell=True，避免 shell 解释攻击者输入。"
+  },
+  "usage": {
+    "input_tokens": 1057,
+    "output_tokens": 350
+  },
+  "file": "benefits.py",
+  "sha256": "66c2b729cf02ac6500c9f95078ecfc93b1dfcf70bcf2382e1f3e094cebcc6097",
+  "elapsed_seconds": 5.924
+}

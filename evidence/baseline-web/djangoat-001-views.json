@@ -1,0 +1,21 @@
+{
+  "mode": "baseline",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": true,
+    "location": "第70-76行 user_view 函数中的 User.objects.raw 查询",
+    "reason": "第70行从请求表单直接获取 user_id_form，第74-76行使用字符串格式化将其拼接进原始SQL语句中执行，未做任何参数化或转义，存在SQL注入漏洞。",
+    "vulnerability_type": "SQL注入",
+    "severity": "高",
+    "recommendation": "使用参数化查询，例如 User.objects.raw(\"SELECT * FROM %s WHERE user_id=%%s ORDER BY is_admin='0'\" % table_name, [user_id_form])，或改用ORM的 filter(user_id=user_id_form)。"
+  },
+  "usage": {
+    "input_tokens": 1272,
+    "output_tokens": 153
+  },
+  "file": "djangoat-001-views.py",
+  "sha256": "fa1f1322b8977ff5c12875ac44b525a972a0f9c9a5b2d0af716af9452dd19167",
+  "elapsed_seconds": 4.412
+}

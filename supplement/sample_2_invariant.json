@@ -1,0 +1,18 @@
+{
+  "mode": "invariant",
+  "profile": "web_common",
+  "model_requested": "deepseek-flash",
+  "model_returned": "deepseek-flash",
+  "result": {
+    "vulnerable": false,
+    "location": "第2行 html.escape(str(text))",
+    "reason": "WEB-01：外部输入经 html.escape 转义后才包装为 SafeString，HTML 上下文的转义处理正确，未发现注入问题。源码未涉及数据库查询或系统命令调用，WEB-02、WEB-03 不适用。证据足够。",
+    "vulnerability_type": "无",
+    "severity": "无",
+    "recommendation": "无需修改；注意 html.escape 默认 quote=True，已覆盖属性上下文，若在其他上下文（如 JS/URL）使用需另行转义。"
+  },
+  "usage": {
+    "input_tokens": 415,
+    "output_tokens": 138
+  }
+}
